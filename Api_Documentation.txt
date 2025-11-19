@@ -1,0 +1,40 @@
+FastAPI Market Analysis API - Documentation
+
+Overview: This API provides sector-based market analysis using Gemini AI
+and Tavily search. It includes JWT authentication, rate limiting, and
+the ability to download analysis reports as Markdown files.
+
+Base URL: http://localhost:8000
+
+Authentication: - JWT Bearer token - Login to obtain token: POST
+/auth/login
+
+Endpoints:
+
+1.  POST /auth/login Description: Authenticate user and return JWT
+    token.
+
+Request Body: { “username”: “your_username”, “password”: “your_password”
+}
+
+Response: { “access_token”: “JWT_TOKEN”, “token_type”: “bearer” }
+
+2.  POST /analyze-sector Description: Generate a market analysis report
+    for a given sector using Gemini + Tavily news.
+
+Headers: Authorization: Bearer
+
+Request Body: { “sector”: “technology” }
+
+Response: { “sector”: “technology”, “analysis”: “… AI generated report
+…” }
+
+3.  GET /download-report/{sector} Description: Generate and download a
+    Markdown report for a sector.
+
+Headers: Authorization: Bearer
+
+Response: A downloadable .md file.
+
+Rate Limiting: Each user is limited to 5 requests per minute to prevent
+excessive API usage.
